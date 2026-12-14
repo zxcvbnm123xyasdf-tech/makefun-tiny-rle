@@ -1,1 +1,11 @@
-import{readdirSync as R,readFileSync as F,writeFileSync as W,mkdirSync as M}from'fs';try{M('/output')}catch{}for(let f of R('/input'))if(f.endsWith('.in')){let[a,...b]=F('/input/'+f,'utf8').trim().split('\n');W('/output/'+f.slice(0,-3)+'.out',b.slice(0,a).map(s=>s.replace(/(.)\1*/g,m=>m.length+m[0])).join('\n')+'\n')}
+import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "fs";
+mkdirSync("/output", { recursive: true });
+for (const f of readdirSync("/input")) {
+  if (!f.endsWith(".in")) continue;
+  const lines = readFileSync("/input/" + f, "utf8").trim().split("\n");
+  const n = parseInt(lines[0], 10);
+  const out = lines.slice(1, 1 + n).map((s) =>
+    s.replace(/(.)\1*/g, (m) => m.length + m[0])
+  );
+  writeFileSync("/output/" + f.slice(0, -3) + ".out", out.join("\n") + "\n");
+}
